@@ -1,3 +1,7 @@
+#if     !defined(lint) && defined(DOSCCS)
+static char sccsid[] = "@(#)prtout.c      1.1 (2.11BSD) 2026/5/17";
+#endif
+
 #
 # include	<stdio.h>
 
@@ -406,12 +410,12 @@ char	*string;
 		{
 			if (In_quote)
 			{
-				puts("\");\nIIwrite(\"", Out_file);
+				fputs("\");\nIIwrite(\"", Out_file);
 				Charcnt = 9;
 			}
 			else
 			{
-				puts("\\\n", Out_file);
+				fputs("\\\n", Out_file);
 				Charcnt = 0;
 			}
 		}
@@ -422,21 +426,4 @@ char	*string;
 		}
 		Lineout++;
 	}
-}
-
-/*
-**  PUTS -- put a string on an output file using putc()
-**
-*/
-
-puts(s, file)
-char	*s;
-FILE	*file;
-{
-	register char	*sp;
-	register FILE	*f;
-
-	f = file;
-	for (sp = s; *sp; )
-		putc(*sp++, f);
 }

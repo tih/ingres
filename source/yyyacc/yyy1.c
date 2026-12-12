@@ -1,7 +1,12 @@
+#if     !defined(lint) && defined(DOSCCS)
+static char sccsid[] = "@(#)yyy1.c      1.1 (2.11BSD) 2026/5/18";
+#endif
+
 # include	<stdio.h>
 # include "dextern"
 
 extern FILE	*Fout, *Fin;
+
   /*     * * * *    y a c c     * * * *     */
 
   /*      features to be fixed up ...
@@ -34,7 +39,6 @@ main(argc,argv) int argc; char *argv[]; {
   Fin = stdin;
   Fout = stdout;
 
-  whereami();
   setup(argc,argv); /* initialize and read productions */
   tbitset = (nterms+16)/16;
   cpres(); /* make table of which productions yield a given nonterminal */
@@ -47,66 +51,22 @@ main(argc,argv) int argc; char *argv[]; {
   windup();
   }
 
-whereami(){ /* sets the variable machine to UNIX, GCOS, or IBM */
-
-  int i;
-
-  i = 1;
-  i = i << 30;
-  if( i == 0 ) {
-    machine = UNIX;
-    return;
-    }
-  i = i << 4;
-  if( i == 0 ){
-    machine = IBM;
-    return;
-    }
-  machine = GCOS;
-  }
-
 windup(){
   /* no errors, do the optimization if appropriate */
   char *cp;
-  int i;
 
   cflush(stdout);
-  if( !oflag ) cexit(0);
+  if (!oflag)
+     exit(0);
 
-  for( i=3; i<10; ++i ) cclose(i);
-  switch( machine ){
-
-  case GCOS:
-    if( rflag ){
-      if( Foutput==0 ) system( "./yopt -r" );
-      else system( "./yopt -rv" );
-      }
-    else {
-      if( Foutput==0 ) system( "./yopt" );
-      else system( "./yopt -v" );
-      }
-    cexit(0);  /* terminate */
-
-  case UNIX:
     cp = "/usr/yacc/yopti";
-    if( rflag ) execl( cp, cp, (Foutput==0)?"-r":"-rv", 0 );
-    else if( Foutput==0 ) execl( cp, cp, 0 );
-    else execl( cp, cp, "-v", 0 );
-    error( "optimization execl call fails" );
-
-  case IBM:
-    if( rflag ){
-      if( Foutput==0 ) system( "MH2019.yaccopt -r" );
-      else system( "MH2019.yaccopt -rv" );
-      }
-    else {
-      if( Foutput==0 ) system( "MH2019.yaccopt" );
-      else system( "MH2019.yaccopt -v" );
-      }
-    cexit(0);
-
-    }
-
+    if (rflag)
+       execl( cp, cp, (Foutput==0)?"-r":"-rv", 0 );
+    else if (Foutput==0)
+       execl( cp, cp, 0 );
+    else
+       execl( cp, cp, "-v", 0 );
+    error("optimization execl call fails");
   }
 
 settty()
@@ -191,7 +151,7 @@ summary(){ /* output the summary on the tty */
   fprintf(Fout, "%d goto entries\n", zzgoent );
   fprintf(Fout, "%d entries saved by goto default\n", zzgobest );
   if( zzsrconf!=0 || zzrrconf!=0 ){
-    cflush( stderr );
+    cflush(stderr);
     cout = stderr;
     fprintf(Fout, "\nconflicts: ");
     if( zzsrconf )fprintf(Fout,  "%d shift/reduce" , zzsrconf );
@@ -201,18 +161,21 @@ summary(){ /* output the summary on the tty */
     }
   }
 
-error(s,a1){ /* write out error comment */
+/* write out error comment */
+error(s,a1)
+	char *s;
+	{
 	
 	int c;
 	++nerrors;
-	cflush( stderr );
+	cflush(stderr);
 	cout = stderr;   /* set output to tty */
 	fprintf(Fout, "\n fatal error: ");
 	fprintf(Fout, s,a1);
         fprintf(Fout, ", line %d\n", lineno );
 	if( !fatfl ) return;
 	summary();
-	cexit(1);
+	exit(1);
 	}
 
 arrset(s) char s[]; {
@@ -274,14 +237,20 @@ sunion( a, b, c ) int *a, *b, *c; {
   return( sub );
   }
 
-prlook( pp ) int *pp;{
-	int j;
-	pp = pp->lset;
-	if( pp == 0 ) fprintf(Fout, "\tNULL");
-	else {
+prlook(pp)
+	int *pp;
+	{
+	register int j;
+
+	if	(pp == 0)
+		 fprintf(Fout, "\tNULL");
+	else
+		{
 		fprintf(Fout, " { " );
-		for( j=1; j<=nterms; ++j ){
-			if( (pp[j>>4]>>(j&017) )&01 != 0 ) fprintf(Fout,  "%s ", symnam(j) );
+		for	(j=1; j<=nterms; ++j)
+			{
+			if	((pp[j>>4] >> (j&017)) & 01 != 0)
+				fprintf(Fout,  "%s ", symnam(j) );
 			}
 		fprintf(Fout,  "}" );
 		}

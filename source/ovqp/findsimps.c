@@ -1,3 +1,7 @@
+#if	!defined(lint) && defined(DOSCCS)
+static char sccsid[] = "@(#)findsimps.c      1.1 (2.11BSD) 2026/5/17";
+#endif
+
 # include	"../ingres.h"
 # include	"../symbol.h"
 # include	"../tree.h"
@@ -265,9 +269,8 @@ struct symbol	*sym;
 	return (-1);	/* ok */
 }
 
-
-struct symbol *cpsym(const, len, op)
-struct symbol	*const;
+struct symbol *cpsym(cons, len, op)
+struct symbol	*cons;
 int		len;
 int		op;
 
@@ -294,7 +297,7 @@ int		op;
 	s = (struct symbol *) need(Ovqpbuf, op == opLTLE ? i + 3 : i + 2);
 	s->type = CHAR;
 	sp = (char *) s->value;
-	cp = (char *) const->value;
+	cp = (char *) cons->value;
 
 	while (i--)
 	{
@@ -341,8 +344,8 @@ int		op;
 }
 
 
-add_simp(const, rel, attno)
-struct symbol	*const;
+add_simp(cons, rel, attno)
+struct symbol	*cons;
 int		rel;
 int		attno;
 
@@ -362,7 +365,7 @@ int		attno;
 	s = (struct symbol *) &Simp[Nsimp++];
 
 	((struct simp *)s)->att = attno;
-	((struct simp *)s)->const = const;
+	((struct simp *)s)->cons = cons;
 	((struct simp *)s)->relop = rel;
 
 #	ifdef xOTR1
@@ -382,6 +385,6 @@ struct simp	*ss;
 
 	s = ss;
 	printf("simp:relop=%d,att=%d,val=", s->relop, s->att);
-	prsym(s->const);
+	prsym(s->cons);
 #	endif
 }

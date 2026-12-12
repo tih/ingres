@@ -1,7 +1,13 @@
+#if     !defined(lint) && defined(DOSCCS)
+static char sccsid[] = "@(#)getuser.c      1.1 (2.11BSD) 2026/5/18";
+#endif
+
 # include	<stdio.h>
 
 # include	"../ingres.h"
 # include	"../aux.h"
+
+extern	char *ztack();
 
 /*
 **  GET LINE FROM USER FILE

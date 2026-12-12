@@ -1,6 +1,10 @@
+#if     !defined(lint) && defined(DOSCCS)
+static char sccsid[] = "@(#)y4.c      1.1 (2.11BSD) 2026/5/18";
+#endif
+
+#include	<stdio.h>
 # include "dextern"
 
-# include	<stdio.h>
 extern FILE	*Fin, *Fout;
 
 output(){ /* print the output for the states */

@@ -1,3 +1,7 @@
+#if     !defined(lint) && defined(DOSCCS)
+static char sccsid[] = "@(#)copydb.q      1.1 (2.11BSD) 2026/5/17";
+#endif
+
 # include	<stdio.h>
 
 # define	MAXNAME	13	/* one more for the null */
@@ -12,6 +16,8 @@
 ##char	Usercode[3];		/* two char  usercode plus null */
 char	**Wanted;
 int	Status;
+
+extern	char *ztack();
 
 FILE	*Ifile, *Ofile;
 

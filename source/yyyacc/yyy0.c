@@ -1,3 +1,7 @@
+#if     !defined(lint) && defined(DOSCCS)
+static char sccsid[] = "@(#)yyy0.c      1.1 (2.11BSD) 2026/5/18";
+#endif
+
 # include	<stdio.h>
 
 # define _actsize 2000
@@ -103,4 +107,3 @@ int oflag = 0;  /* optimization flag */
 int ndeFout = 3;  /* number of defined symbols output */
 int nerrors = 0;	/* number of errors */
 int fatfl = 1;  	/* if on, error is fatal */
-int machine;   /* has a number describing the machine */

@@ -1,3 +1,7 @@
+#if     !defined(lint) && defined(DOSCCS)
+static char sccsid[] = "@(#)yyy2.c      1.1 (2.11BSD) 2026/5/18";
+#endif
+
 # include	<stdio.h>
 # include "dextern"
 
@@ -51,9 +55,9 @@ setup(argc,argv) int argc; char *argv[];
 	if (Foutput == 0)
 		Foutput = copen("/dev/null", 'w');
 	ftable = copen( oflag ? "yacc.tmp" : "y.tab.c" , 'w' );
-	if( ftable<0 ) error( "cannot open table file" );
-	if( argc > 1 ) cin = copen( argv[1], 'r' );
-	if( cin < 0 ) error( "cannot open input" );
+	if( ftable == NULL ) error( "cannot open table file" );
+	if( argc > 1 ) cin = copen(argv[1], 'r');
+	if( cin == NULL ) error( "cannot open input" );
 	settab();
 	fprintf(Fout, "#\n");
 	ctokn = "$end";

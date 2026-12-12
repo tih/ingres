@@ -1,3 +1,7 @@
+#if     !defined(lint) && defined(DOSCCS)
+static char sccsid[] = "@(#)key.c      1.1 (2.11BSD) 2026/5/17";
+#endif
+
 # include	"../ingres.h"
 # include	"../aux.h"
 # include	"../symbol.h"
@@ -47,14 +51,14 @@ struct  key		*key;
 			{
 				if (s->relop == opEQ && s->att == d)
 				{
-					k->keysym = s->const;
+					k->keysym = s->cons;
 					k->dnumber = (a->sec_index == TRUE) ? i+1 : d;
 					k++;
 #					ifdef xOTR1
 					if (tTf(25, 1))
 					{
 						printf("exact key on dom %d\tvalue=", d);
-						prsym(s->const);
+						prsym(s->cons);
 					}
 #					endif
 					break;
@@ -134,7 +138,7 @@ struct key		*h;
 						if (tTf(25, 6))
 							printf("low key on dom %d\t", d);
 #						endif
-						low->keysym = s->const;
+						low->keysym = s->cons;
 						low->dnumber = sec_indx ? i+1 : d;
 						low++;
 					}
@@ -145,13 +149,13 @@ struct key		*h;
 						if  (tTf(25, 6))
 							printf("high key on dom %d\t", d);
 #						endif
-						high->keysym = s->const;
+						high->keysym = s->cons;
 						high->dnumber = sec_indx ? i+1 : d;
 						high++;
 					}
 #					ifdef xOTR1
 					if (tTf(25, 6))
-						prsym(s->const);
+						prsym(s->cons);
 #					endif
 					if (i == 0)
 						success = TRUE;

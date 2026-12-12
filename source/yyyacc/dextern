@@ -1,5 +1,6 @@
-#
-/*  MANIFEST CONSTANT DEFINITIONS */
+#if     !defined(lint) && defined(DOSCCS)
+static char sccsid[] = "@(#)dextern      1.1 (2.11BSD) 2026/5/18";
+#endif
 
 # define NTBASE 010000
 
@@ -77,10 +78,11 @@ extern struct looksets **pfirst; /* vector of pointers to first sets for each no
 extern int *pempty ; /* table of nonterminals nontrivially deriving e */
 extern int nnonter ;	/* the number of nonterminals */
 extern int lastred ;	/* the number of the last reduction of a state */
-extern int ftable;		/* y.tab.c file */
-extern int Foutput;		/* y.output file */
-extern int cin;		/* current input file */
-extern int cout;		/* current output file */
+extern FILE *ftable;		/* y.tab.c file */
+extern FILE *Foutput;		/* y.output file */
+extern FILE *cin;		/* current input file */
+extern FILE *cout;		/* current output file */
+extern	FILE *copen();
 extern int arrndx;
 extern int zzcwset;
 extern int zzpairs ;
@@ -116,9 +118,3 @@ extern int rflag;  /* ratfor flag */
 extern int sflag;	/* suppress crap output flag */
 extern int oflag;  /* optimization flag */
 extern int ndeFout;  /* number of defined symbols output */
-
-extern int machine;
-
-# define UNIX 1
-# define GCOS 2
-# define IBM 3

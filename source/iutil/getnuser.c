@@ -1,7 +1,13 @@
+#if     !defined(lint) && defined(DOSCCS)
+static char sccsid[] = "@(#)getnuser.c      1.1 (2.11BSD) 2026/5/18";
+#endif
+
 # include	<stdio.h>
 
 # include	"../ingres.h"
 # include	"../aux.h"
+
+extern	char *ztack();
 
 /*
 **  GETNUSER -- get line from user file based on name

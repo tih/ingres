@@ -1,3 +1,7 @@
+#if	!defined(lint) && defined(DOSCCS)
+static char sccsid[] = "@(#)main.c      1.1 (2.11BSD) 2026/5/17";
+#endif
+
 # include	<stdio.h>
 
 # include	"../ingres.h"
@@ -7,6 +11,8 @@
 # include	"monitor.h"
 
 # define	ERRDELIM	'~'
+
+extern	char *ztack();
 
 /*
 **  INTERACTIVE TERMINAL MONITOR

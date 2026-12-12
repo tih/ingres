@@ -1,3 +1,7 @@
+#if	!defined(lint) && defined(DOSCCS)
+static char sccsid[] = "@(#)branch.c      1.1 (2.11BSD) 2026/5/17";
+#endif
+
 # include	<stdio.h>
 
 # include	"../ingres.h"
@@ -73,11 +77,7 @@ char	*label;
 	register char	c;
 
 	smove(label, target);
-	if (rewind(Input))
-	{
-		printf("Cannot branch on a terminal\n");
-		return (1);
-	}
+	rewind(Input);
 
 	/* clear(0); */
 	/* search for the label */

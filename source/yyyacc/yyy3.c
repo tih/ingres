@@ -1,3 +1,7 @@
+#if     !defined(lint) && defined(DOSCCS)
+static char sccsid[] = "@(#)yyy3.c      1.1 (2.11BSD) 2026/5/18";
+#endif
+
 # include	<stdio.h>
 # include "dextern"
 
@@ -21,7 +25,7 @@ cpres(){ /* conpute an array with the beginnings of  productions yielding given 
 	fatfl = 1;
 	if( nerrors ){
 		summary();
-		cexit(1);
+		exit(1);
 		}
 	}
 
@@ -66,7 +70,7 @@ cpfir() {
   settty();
   for( i=0; i<=nnonter; i++ ){
     fprintf(Fout,  "\n%s: ", nontrst[i].name );
-    prlook( pfirst[i] );
+    prlook(pfirst[i]->lset);
     fprintf(Fout,  " %d\n", pempty[i] );
     }
   }
@@ -349,7 +353,7 @@ closure(i){ /* generate the closure of state i */
     if( wsets[j].flag ) fprintf(Fout, "flag set!\n");
     wsets[j].flag = 0;
     fprintf(Fout, "\t%s", writem(&wsets[j].pitem));
-    prlook( wsets[j].ws );
+    prlook(wsets[j].ws);
     fprintf(Fout,  "\n" );
     }
 
